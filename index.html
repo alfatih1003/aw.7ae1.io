@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Kelas 7 AE 1</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --blue: #2563eb;
+            --blue-dark: #1746b3;
+            --blue-light: #eff6ff;
+            --bg: #f5f8ff;
+            --white: #fff;
+            --text: #172554;
+            --muted: #718096;
+            --border: #e3eaf5;
+            --green: #16a36a;
+            --red: #e5484d;
+            --orange: #e99522;
+            --purple: #8957d5;
+            --shadow: 0 12px 35px rgba(31, 65, 125, .08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand-logo {
+            width: 49px;
+            height: 49px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 16px
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .header-right {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: right;
+            line-height: 1.7
+        }
+
+        main {
+            width: min(1120px, 92%);
+            margin: 32px auto 60px
+        }
+
+        .page {
+            display: none;
+            animation: show .25s ease
+        }
+
+        .page.active {
+            display: block
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #1d4ed8, #3978f6);
+            color: white;
+            padding: 42px;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(37, 99, 235, .18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:after {
+            content: "7 AE 1";
+            position: absolute;
+            right: 25px;
+            bottom: -24px;
+            font-size: 100px;
+            font-weight: 800;
+            opacity: .08;
+            pointer-events: none;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            opacity: .8
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 15px 0;
+            letter-spacing: -1.5px
+        }
+
+        .hero p {
+            max-width: 580px;
+            color: #e2eaff;
+            line-height: 1.8;
+            font-size: 14px
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 32px 0 16px
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .menu-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+            min-height: 145px;
+            text-align: left;
+            transition: .2s;
+            box-shadow: var(--shadow);
+            color: var(--text);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            border-color: #9bbcff
+        }
+
+        .menu-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--blue-light);
+            color: var(--blue);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .menu-card strong {
+            display: block;
+            font-size: 15px
+        }
+
+        .menu-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.6
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 18px;
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            margin: 0 0 8px
+        }
+
+        .panel-description {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px
+        }
+
+        .info-box {
+            background: #f7f9ff;
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 13px
+        }
+
+        .info-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .info-box strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 14px
+        }
+
+        .page-heading {
+            margin: 10px 0 22px
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin: 0 0 8px
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .btn {
+            border: 0;
+            background: var(--blue);
+            color: white;
+            border-radius: 11px;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: .18s;
+        }
+
+        .btn:hover {
+            background: var(--blue-dark);
+            transform: translateY(-1px)
+        }
+
+        .btn:active {
+            transform: scale(.98)
+        }
+
+        .btn.secondary {
+            background: #edf3ff;
+            color: var(--blue)
+        }
+
+        .btn.secondary:hover {
+            background: #dce8ff
+        }
+
+        .btn.green {
+            background: var(--green)
+        }
+
+        .btn.green:hover {
+            background: #0e8958
+        }
+
+        .btn.dark {
+            background: #eaf0f8;
+            color: #334155
+        }
+
+        .btn.full {
+            width: 100%
+        }
+
+        .back {
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .search,
+        .field,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            outline: none;
+            background: #fbfcff;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .search {
+            margin: 15px 0
+        }
+
+        .search:focus,
+        .field:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #7da7ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .student-grid,
+        .teacher-grid,
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 11px
+        }
+
+        .student-card,
+        .teacher-card,
+        .member-card {
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 13px;
+            padding: 17px;
+            text-align: left;
+            color: var(--text);
+            transition: .2s;
+            width: 100%;
+            box-shadow: 0 4px 14px rgba(31, 65, 125, .035);
+        }
+
+        .student-card:hover,
+        .teacher-card:hover,
+        .member-card:hover {
+            border-color: #8db0fa;
+            background: #f8faff;
+            transform: translateY(-2px);
+        }
+
+        .student-card strong,
+        .teacher-card strong,
+        .member-card strong {
+            display: block;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .student-card small,
+        .teacher-card small,
+        .member-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 17px
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .status-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px
+        }
+
+        .status-option {
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-option.selected {
+            background: var(--blue-light);
+            color: var(--blue);
+            border-color: var(--blue)
+        }
+
+        .record {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .record:last-child {
+            border-bottom: 0
+        }
+
+        .record-name {
+            font-size: 13px;
+            font-weight: 800
+        }
+
+        .record-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+            line-height: 1.7
+        }
+
+        .badge {
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            background: #eaf8f1;
+            color: #128451;
+            white-space: nowrap;
+        }
+
+        .badge.late {
+            background: #fff4df;
+            color: #b8750b
+        }
+
+        .badge.absent {
+            background: #fff0f0;
+            color: #d33d43
+        }
+
+        .badge.permission {
+            background: #f1ebff;
+            color: #8051c8
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        .notice {
+            background: #eff6ff;
+            border: 1px solid #d8e7ff;
+            border-radius: 12px;
+            padding: 14px;
+            color: #315d9e;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 17px;
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        @media(max-width:760px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .student-grid,
+            .teacher-grid,
+            .member-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .hero {
+                padding: 30px
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            header {
+                padding: 13px 4%
+            }
+
+            main {
+                width: 92%;
+                margin-top: 20px
+            }
+
+            .menu-grid,
+            .student-grid,
+            .teacher-grid,
+            .member-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                padding: 26px
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .page-heading h1 {
+                font-size: 23px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb1oBQExKgpLO245W2DeWhjLqv8SoYdyreWnH6N-MM1wqrm6XAdWFbnfI&s=10"
+                    alt="Logo Al Wildan">
+            </div>
+            <div>
+                <div class="brand-name">ABSENSI 7 AE 1</div>
+                <div class="brand-sub">Al Wildan 22 Makassar</div>
+            </div>
+        </div>
+        <div class="header-right">CLASS PORTAL<br>2026 / 2027</div>
+    </header>
+
+    <main>
+
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-label">AL WILDAN 22 MAKASSAR</div>
+                <h1>WELCOME TO<br>7 AE 1</h1>
+                <p>Portal kelas 7 AE 1 untuk melihat anggota kelas, mengisi absensi, dan memantau kehadiran murid</p>
+                <button class="btn secondary" onclick="showPage('attendance')">Buka Absensi</button>
+            </div>
+
+            <div class="section-title">Class Portal</div>
+            <div class="menu-grid">
+                <button class="menu-card" onclick="showPage('members')">
+                    <div class="menu-icon">01</div><strong>Anggota Kelas</strong>
+                    <small>Lihat daftar lengkap anggota kelas</small>
+                </button>
+                <button class="menu-card" onclick="showPage('attendance')">
+                    <div class="menu-icon">02</div><strong>Absensi Murid</strong>
+                    <small>Isi kehadiran harian murid</small>
+                </button>
+                <button class="menu-card" onclick="showPage('teachers')">
+                    <div class="menu-icon">03</div><strong>Dashboard Guru</strong>
+                    <small>Melihat data kehadiran murid</small>
+                </button>
+                <button class="menu-card" onclick="showPage('parents')">
+                    <div class="menu-icon">04</div><strong>Portal Orang Tua</strong>
+                    <small>Melihat riwayat absensi anak</small>
+                </button>
+                <button class="menu-card" onclick="showPage('announcements')">
+                    <div class="menu-icon">05</div><strong>Pengumuman</strong>
+                    <small>Informasi kelas 7 AE 1</small>
+                </button>
+                <button class="menu-card" onclick="showPage('rating')">
+                    <div class="menu-icon">06</div><strong>Rating Website</strong>
+                    <small>Berikan penilaian website</small>
+                </button>
+            </div>
+
+            <div class="panel">
+                <h2>Informasi Kelas</h2>
+                <div class="info-grid">
+                    <div class="info-box"><small>Wali Kelas</small><strong>Syamsul Bahri HS</strong></div>
+                    <div class="info-box"><small>Sekolah</small><strong>Al Wildan 22 Makassar</strong></div>
+                    <div class="info-box"><small>Kelas</small><strong>7 AE 1</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="members" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Anggota Kelas</h1>
+                <p>Daftar lengkap murid kelas 7 AE 1</p>
+            </div>
+            <input id="memberSearch" class="search" placeholder="Cari nama murid..." oninput="renderMembers()">
+            <div id="memberList" class="member-grid"></div>
+        </section>
+
+        <section id="attendance" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Absensi Murid</h1>
+                <p>Pilih nama lengkap murid untuk melanjutkan ke halaman absensi</p>
+            </div>
+            <div id="attendanceNames" class="student-grid"></div>
+        </section>
+
+        <section id="studentForm" class="page">
+            <button class="btn dark back" onclick="showPage('attendance')">← Kembali</button>
+            <div class="page-heading">
+                <h1 id="studentHeading">Absensi Murid</h1>
+                <p>Lengkapi informasi kehadiran di bawah ini</p>
+            </div>
+            <div class="panel">
+                <div class="form-group">
+                    <label>Nama Murid</label>
+                    <input id="studentName" class="field" readonly>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input id="attendanceDate" type="date" class="field">
+                    </div>
+                    <div class="form-group">
+                        <label>Waktu</label>
+                        <input id="attendanceTime" class="field" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status Kehadiran</label>
+                    <div class="status-options" id="statusOptions">
+                        <button type="button" class="status-option selected" data-status="Hadir">Hadir</button>
+                        <button type="button" class="status-option" data-status="Terlambat">Terlambat</button>
+                        <button type="button" class="status-option" data-status="Alpa">Alpa</button>
+                        <button type="button" class="status-option" data-status="Sakit">Sakit</button>
+                        <button type="button" class="status-option" data-status="Izin">Izin</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <textarea id="attendanceNote" class="field" rows="3"
+                        placeholder="Tambahkan keterangan jika diperlukan"></textarea>
+                </div>
+                <button class="btn full" onclick="submitAttendance()">Simpan Absensi</button>
+                <div id="attendanceMessage"></div>
+            </div>
+        </section>
+
+        <section id="teachers" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Dashboard Guru</h1>
+                <p>Pilih nama guru untuk melihat rekap absensi kelas</p>
+            </div>
+            <div id="teacherList" class="teacher-grid"></div>
+            <div id="teacherPanel" class="panel hidden">
+                <h2 id="teacherHeading">Rekap Absensi</h2>
+                <div class="form-group" style="margin-top:16px">
+                    <label>Filter Tanggal</label>
+                    <input id="teacherDateFilter" type="date" class="field" onchange="renderTeacherRecords()">
+                </div>
+                <button class="btn secondary" onclick="clearTeacherFilter()">Tampilkan Semua Tanggal</button>
+                <div id="teacherRecords" style="margin-top:15px"></div>
+            </div>
+        </section>
+
+        <section id="parents" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Portal Orang Tua</h1>
+                <p>Pilih nama anak untuk langsung membuka halaman riwayat absensinya</p>
+            </div>
+            <input id="parentSearch" class="search" placeholder="Cari nama anak..." oninput="renderParents()">
+            <div id="parentList" class="student-grid"></div>
+        </section>
+
+        <section id="childHistory" class="page">
+            <button class="btn dark back" onclick="showPage('parents')">← Kembali ke Portal Orang Tua</button>
+            <div class="page-heading">
+                <h1 id="childHeading">Riwayat Absensi</h1>
+                <p>Data kehadiran anak</p>
+            </div>
+            <div class="panel">
+                <h2 id="childNameHeading"></h2>
+                <div id="childSummary" class="panel-description"></div>
+                <div id="childRecords"></div>
+            </div>
+        </section>
+
+        <section id="announcements" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Pengumuman Kelas</h1>
+                <p>Informasi untuk murid kelas 7 AE 1</p>
+            </div>
+            <div class="panel">
+                <h2>Informasi Kelas</h2>
+                <p class="panel-description">Pengumuman kelas 7 AE 1</p>
+                <div id="announcementList" class="empty">Belum ada pengumuman</div>
+            </div>
+        </section>
+
+        <section id="rating" class="page">
+            <button class="btn dark back" onclick="showPage('home')">← Kembali</button>
+            <div class="page-heading">
+                <h1>Rating Website</h1>
+                <p>Berikan penilaian untuk website kelas</p>
+            </div>
+            <div class="panel">
+                <h2>Bagaimana pendapatmu?</h2>
+                <div class="status-options" id="ratingOptions" style="margin:18px 0">
+                    <button class="status-option" data-rating="1">1</button>
+                    <button class="status-option" data-rating="2">2</button>
+                    <button class="status-option" data-rating="3">3</button>
+                    <button class="status-option" data-rating="4">4</button>
+                    <button class="status-option" data-rating="5">5</button>
+                </div>
+                <div class="form-group">
+                    <label>Nama (opsional)</label>
+                    <input id="ratingName" class="field" placeholder="Nama kamu">
+                </div>
+                <div class="form-group">
+                    <label>Komentar (opsional)</label>
+                    <textarea id="ratingComment" class="field" rows="3"></textarea>
+                </div>
+                <button class="btn" onclick="submitRating()">Kirim Rating</button>
+                <p id="ratingMessage" class="panel-description"></p>
+            </div>
+        </section>
+
+    </main>
+    <footer>7 AE 1 · Al Wildan 22 Makassar</footer>
+
+    <script>
+        const students = [
+            "Abdul Gifari Budiputra",
+            "Ahmad Dzaky Pradipta",
+            "Akzam Maulana Hafidzriadi",
+            "Al Fatih Iman Alamsyah",
+            "Andi Abdurrahman Al Ayyubi Sudirman",
+            "Muhammad Faizal Al Idrus",
+            "Muhammad Al Ghazali Putra Adfi",
+            "Muhammad Rafa Azka Ridwan",
+            "Muhammad Zhafran Khairy",
+            "Nabil Raja Maulana Abdul Hakim",
+            "Raihan Satria Assad",
+            "Rasyidan Syauqi Iqtidar"
+        ];
+
+        const teachers = [
+            "Ustad Takdir",
+            "Ustad Syam",
+            "Ustadzah Dila",
+            "Ustad Ahsan",
+            "Ustad Muflih",
+            "Ustad Aco",
+            "Ustad Husni",
+            "Ustad Umar"
+        ];
+
+        let attendance = loadData("ae1_attendance");
+        let announcements = loadData("ae1_announcements");
+        let ratings = loadData("ae1_ratings");
+        let selectedStudent = "";
+        let selectedStatus = "Hadir";
+        let selectedRating = 0;
+        let selectedTeacher = "";
+
+        function loadData(key) {
+            try {
+                const value = JSON.parse(localStorage.getItem(key) || "[]");
+                return Array.isArray(value) ? value : [];
+            } catch (e) { return [] }
+        }
+        function $(id) { return document.getElementById(id) }
+        function saveData() {
+            localStorage.setItem("ae1_attendance", JSON.stringify(attendance));
+            localStorage.setItem("ae1_announcements", JSON.stringify(announcements));
+            localStorage.setItem("ae1_ratings", JSON.stringify(ratings));
+        }
+        function showPage(id) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            $(id).classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, c => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+        }
+        function today() {
+            const d = new Date();
+            return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+        function clock() {
+            return new Date().toLocaleTimeString("id-ID", {
+                hour: "2-digit", minute: "2-digit", hour12: false
+            });
+        }
+        function sortRecords(records) {
+            return [...records].sort((a, b) =>
+                (b.date + " " + b.time).localeCompare(a.date + " " + a.time)
+            );
+        }
+        function badgeClass(status) {
+            if (status === "Terlambat") return "badge late";
+            if (status === "Alpa") return "badge absent";
+            if (status === "Sakit" || status === "Izin") return "badge permission";
+            return "badge";
+        }
+
+        function renderMembers() {
+            const q = $("memberSearch").value.toLowerCase();
+            const filtered = students.filter(n => n.toLowerCase().includes(q));
+            $("memberList").innerHTML = filtered.length ? filtered.map(n =>
+                `<div class="member-card"><strong>${escapeHTML(n)}</strong><small>Murid 7 AE 1</small></div>`
+            ).join("") : '<div class="empty">Nama murid tidak ditemukan</div>';
+        }
+
+        function renderAttendance() {
+            $("attendanceNames").innerHTML = students.map((n, i) =>
+                `<button class="student-card" onclick="openStudent(${i})">
+   <strong>${escapeHTML(n)}</strong>
+   <small>Pilih untuk mengisi absensi</small>
+  </button>`
+            ).join("");
+        }
+
+        function openStudent(index) {
+            selectedStudent = students[index];
+            selectedStatus = "Hadir";
+            $("studentName").value = selectedStudent;
+            $("studentHeading").textContent = selectedStudent;
+            $("attendanceDate").value = today();
+            $("attendanceTime").value = clock() + " WITA";
+            $("attendanceNote").value = "";
+            $("attendanceMessage").innerHTML = "";
+            document.querySelectorAll("[data-status]").forEach(b =>
+                b.classList.toggle("selected", b.dataset.status === "Hadir")
+            );
+            showPage("studentForm");
+        }
+
+        document.querySelectorAll("[data-status]").forEach(button => {
+            button.addEventListener("click", () => {
+                selectedStatus = button.dataset.status;
+                document.querySelectorAll("[data-status]").forEach(b => b.classList.remove("selected"));
+                button.classList.add("selected");
+            });
+        });
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (e) {
+                const t = document.createElement("textarea");
+                t.value = text;
+                t.style.position = "fixed";
+                t.style.opacity = "0";
+                document.body.appendChild(t);
+                t.select();
+                let ok = false;
+                try { ok = document.execCommand("copy") } catch (err) { }
+                t.remove();
+                return ok;
+            }
+        }
+
+        async function submitAttendance() {
+            const date = $("attendanceDate").value;
+            if (!date) { alert("Pilih tanggal absensi terlebih dahulu"); return }
+            if (!selectedStudent) { alert("Pilih nama murid terlebih dahulu"); return }
+
+            const time = clock();
+            const record = {
+                id: Date.now(),
+                name: selectedStudent,
+                status: selectedStatus,
+                date,
+                time,
+                note: $("attendanceNote").value.trim()
+            };
+
+            attendance.push(record);
+            saveData();
+            $("attendanceTime").value = time + " WITA";
+
+            const message =
+                `*ABSEN KELAS 7 AE 1*
+
+*Nama :* ${record.name}
+*Status :* ${record.status}
+*Tanggal :* ${record.date}
+*Waktu :* ${record.time} WITA
+
+Dikirim dari website absensi`;
+
+            $("attendanceMessage").innerHTML = "";
+
+            const success = document.createElement("p");
+            success.className = "panel-description";
+            success.textContent = "Absensi berhasil disimpan";
+
+            const copy = document.createElement("button");
+            copy.className = "btn secondary";
+            copy.textContent = "Salin Pesan WhatsApp";
+            copy.style.marginTop = "8px";
+            copy.onclick = async () => {
+                const ok = await copyText(message);
+                copy.textContent = ok ? "Pesan berhasil disalin" : "Gagal menyalin pesan";
+            };
+
+            $("attendanceMessage").append(success, copy);
+        }
+
+        function renderParents() {
+            const q = $("parentSearch").value.toLowerCase();
+            const filtered = students.filter(n => n.toLowerCase().includes(q));
+            $("parentList").innerHTML = filtered.length ? filtered.map(n =>
+                `<button class="student-card" onclick="openChild(${students.indexOf(n)})">
+   <strong>${escapeHTML(n)}</strong>
+   <small>Tekan untuk melihat riwayat absensi</small>
+  </button>`
+            ).join("") : '<div class="empty">Nama anak tidak ditemukan</div>';
+        }
+
+        /* PORTAL ORANG TUA: LANGSUNG BUKA RIWAYAT ANAK */
+        function openChild(index) {
+            const child = students[Number(index)];
+            if (!child) return;
+
+            const records = sortRecords(attendance.filter(r => r.name === child));
+
+            $("childHeading").textContent = "Riwayat Absensi";
+            $("childNameHeading").textContent = child;
+            $("childSummary").textContent = "Jumlah catatan kehadiran: " + records.length;
+
+            if (records.length === 0) {
+                $("childRecords").innerHTML =
+                    '<div class="empty">Belum ada data absensi untuk anak ini</div>';
+            } else {
+                $("childRecords").innerHTML = records.map(r =>
+                    `<div class="record">
+    <div>
+     <div class="record-name">${escapeHTML(r.date)}</div>
+     <div class="record-meta">
+      ${escapeHTML(r.time)} WITA
+      ${r.note ? "<br>Keterangan: " + escapeHTML(r.note) : ""}
+     </div>
+    </div>
+    <span class="${badgeClass(r.status)}">${escapeHTML(r.status)}</span>
+   </div>`
+                ).join("");
+            }
+            showPage("childHistory");
+        }
+
+        function renderTeachers() {
+            $("teacherList").innerHTML = teachers.map((n, i) =>
+                `<button class="teacher-card" onclick="openTeacher(${i})">
+   <strong>${escapeHTML(n)}</strong>
+   <small>Lihat rekap absensi kelas</small>
+  </button>`
+            ).join("");
+        }
+
+        function openTeacher(index) {
+            selectedTeacher = teachers[index];
+            $("teacherHeading").textContent = "Rekap Absensi — " + selectedTeacher;
+            $("teacherDateFilter").value = "";
+            $("teacherPanel").classList.remove("hidden");
+            renderTeacherRecords();
+        }
+        function renderTeacherRecords() {
+            let records = sortRecords(attendance);
+            const date = $("teacherDateFilter").value;
+            if (date) records = records.filter(r => r.date === date);
+
+            $("teacherRecords").innerHTML = records.length ? records.map(r =>
+                `<div class="record">
+   <div>
+    <div class="record-name">${escapeHTML(r.name)}</div>
+    <div class="record-meta">${escapeHTML(r.date)} · ${escapeHTML(r.time)} WITA
+    ${r.note ? "<br>Keterangan: " + escapeHTML(r.note) : ""}</div>
+   </div>
+   <span class="${badgeClass(r.status)}">${escapeHTML(r.status)}</span>
+  </div>`
+            ).join("") : '<div class="empty">Belum ada data absensi pada tanggal ini</div>';
+        }
+        function clearTeacherFilter() {
+            $("teacherDateFilter").value = "";
+            renderTeacherRecords();
+        }
+
+        function renderAnnouncements() {
+            $("announcementList").innerHTML = announcements.length ?
+                announcements.map(a =>
+                    `<div class="record">
+   <div>
+    <div class="record-name">${escapeHTML(a.title)}</div>
+    <div class="record-meta">${escapeHTML(a.body)}</div>
+   </div>
+  </div>`
+                ).join("") : '<div class="empty">Belum ada pengumuman</div>';
+        }
+
+        document.querySelectorAll("[data-rating]").forEach(b => {
+            b.addEventListener("click", () => {
+                selectedRating = Number(b.dataset.rating);
+                document.querySelectorAll("[data-rating]").forEach(x =>
+                    x.classList.toggle("selected", x === b)
+                );
+            });
+        });
+
+        function submitRating() {
+            if (!selectedRating) { alert("Pilih rating terlebih dahulu"); return }
+            ratings.push({
+                rating: selectedRating,
+                name: $("ratingName").value.trim(),
+                comment: $("ratingComment").value.trim(),
+                date: today()
+            });
+            saveData();
+            $("ratingMessage").textContent = "Terima kasih atas penilaianmu";
+            $("ratingName").value = "";
+            $("ratingComment").value = "";
+            selectedRating = 0;
+            document.querySelectorAll("[data-rating]").forEach(b => b.classList.remove("selected"));
+        }
+
+        renderMembers();
+        renderAttendance();
+        renderParents();
+        renderTeachers();
+        renderAnnouncements();
+    </script>
+</body>
+
+</html>
